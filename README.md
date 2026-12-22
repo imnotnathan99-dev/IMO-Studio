@@ -4,9 +4,11 @@
 </p>
 
 <h1 align="center">IMO Studio</h1>
-<p align="center">An unofficial RuStudio fork for low-end phones and laptops. Created by @imnotnathan99 on TikTok.</p>
+<p align="center">An alternative Roblox Studio written in Rust for low-end phones and laptops. Unofficial RuStudio fork. Created by @imnotnathan99 on TikTok.</p>
 
 ## Download Build 23
+
+[Open all downloads on GitHub Releases](https://github.com/imnotnathan99-dev/IMO-Studio/releases/tag/build-23)
 
 | Device | Download | Installation |
 | --- | --- | --- |

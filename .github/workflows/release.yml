@@ -1,0 +1,85 @@
+name: IMO Studio desktop and Android
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'crates/**'
+      - 'Cargo.*'
+      - 'tools/windows/**'
+      - 'tools/linux/**'
+      - 'packages/IMO-Studio-23.apk'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_PROFILE_RELEASE_LTO: 'false'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '32'
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: '2'
+  CARGO_BUILD_JOBS: '3'
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libasound2-dev libudev-dev
+      - run: cargo build --locked --release -p rustudio --bin rustudio
+      - if: runner.os == 'Linux'
+        run: |
+          sh tools/linux/package.sh target/release/rustudio dist/IMO-Studio-Linux-x86_64.tar.gz
+          python3 tools/linux/test-package.py dist/IMO-Studio-Linux-x86_64.tar.gz
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $d = "dist/rustudio-windows-x64"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Copy-Item target/release/rustudio.exe, api-dump.json, LICENSE, README.md, CREDITS.md, IMO-STUDIO.md $d
+          Copy-Item tools/windows/install.ps1, tools/windows/install.cmd, tools/windows/uninstall.cmd $d
+          Copy-Item -Recurse plugins "$d/plugins"
+          Compress-Archive -Path $d -DestinationPath dist/IMO-Studio-Windows-x64.zip
+          ./tools/windows/test-package.ps1 -Archive dist/IMO-Studio-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ runner.os }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: dist
+      - name: Check APK and package release
+        run: |
+          sha256sum -c packages/ANDROID.sha256
+          cp packages/IMO-Studio-23.apk dist/
+          cd dist
+          sha256sum IMO-Studio-23.apk IMO-Studio-Windows-x64.zip IMO-Studio-Linux-x86_64.tar.gz > SHA256SUMS.txt
+      - name: Publish build 23 if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view build-23 >/dev/null 2>&1; then
+            echo "Build 23 is already published. New desktop builds are available in Actions artifacts."
+            exit 0
+          fi
+          gh release create build-23 dist/* --target "$GITHUB_SHA" --title "IMO Studio · Build 23" --notes "Android ARM64 test APK, Windows x64 and Linux x86-64. See README for installation and credits."
