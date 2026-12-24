@@ -4,7 +4,7 @@
 </p>
 
 <h1 align="center">IMO Studio</h1>
-<p align="center">An alternative Roblox Studio written in Rust for low-end phones and laptops. Unofficial RuStudio fork. Created by @imnotnathan99 on TikTok.</p>
+<p align="center">An alternative RuStudio modified for low-end phones and laptops. Unofficial RuStudio fork. Created by @imnotnathan99 on TikTok.</p>
 
 ## What changed from RuStudio
 
