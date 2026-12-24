@@ -6,6 +6,21 @@
 <h1 align="center">IMO Studio</h1>
 <p align="center">An alternative Roblox Studio written in Rust for low-end phones and laptops. Unofficial RuStudio fork. Created by @imnotnathan99 on TikTok.</p>
 
+## What changed from RuStudio
+
+Modified in December 2026:
+
+- Tuned to run better on phones, with less lag and fewer crashes
+- New UI, name and logo
+- Some features changed or removed
+
+## Before you use it
+
+- IMO Studio is **not made, approved or supported by Roblox**.
+- It works with Roblox files and services. This may go against Roblox’s Terms of Use. Use it at your own risk.
+- Signing in with your Roblox account can put that account at risk. Never share your password or cookie with anyone.
+- Back up your places before you open or edit them.
+
 ## Download Build 23
 
 [Open all downloads on GitHub Releases](https://github.com/imnotnathan99-dev/IMO-Studio/releases/tag/build-23)
