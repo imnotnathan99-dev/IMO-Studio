@@ -1,28 +1,38 @@
-<p align="center">
-  <img src="docs/brand/cover.webp" width="100%" alt="IMO Studio · Build 31 · Build Roblox places and write Luau.">
-</p>
+<p align="center"><img src="docs/brand/cover.webp" width="100%" alt="IMO Studio — Create places and edit Luau on Android, Windows or Linux."></p>
+
+<p align="center"><strong>Create places and edit Luau on Android, Windows or Linux.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-arm64-v8a.apk"><img src="docs/brand/android.png" alt="Download IMO Studio for Android (ARM64)" width="230"></a>
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-Windows-x64.zip"><img src="docs/brand/windows.png" alt="Download IMO Studio for Windows (x64 ZIP)" width="230"></a>
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-Linux-x86_64.tar.gz"><img src="docs/brand/linux.png" alt="Download IMO Studio for Linux (x64 tar.gz)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-arm64-v8a.apk"><img src="docs/brand/android.png" alt="Download IMO Studio for Android (ARM64)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Windows-x64.zip"><img src="docs/brand/windows.png" alt="Download IMO Studio for Windows (x64 ZIP)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Linux-x86_64.tar.gz"><img src="docs/brand/linux.png" alt="Download IMO Studio for Linux (x64 tar.gz)" width="230"></a>
 </p>
 
+<p align="center"><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-arm64-v8a.apk"><strong>Download Android APK</strong></a> &nbsp; · &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest">All downloads</a> &nbsp; · &nbsp; <a href="https://github.com/imnotnathan99-dev/RuForma-Studio">RuForma Studio ↗</a></p>
+
 <p align="center">
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/tag/build-31">Release notes</a> &nbsp; · &nbsp;
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest">Release notes</a> &nbsp; · &nbsp;
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
   <a href="#pair-the-editors">Pair the editors</a> &nbsp; · &nbsp;
   <a href="#connect-an-ai">Connect an AI</a> &nbsp; · &nbsp;
   <a href="docs/DONATE.md">Donate</a> &nbsp; · &nbsp;
   <a href="https://discord.gg/RjJZKQFVKd">Discord</a>
 </p>
 
-**Android 9 or later** with compatible graphics is required. The Android button downloads the 64-bit ARM APK. Other devices can use [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-armeabi-v7a.apk) or [x86-64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-x86_64.apk).
+**Android 9 or later** with compatible graphics is required. The Android button downloads the 64-bit ARM APK. Other devices can use [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-armeabi-v7a.apk) or [x86-64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-x86_64.apk).
 
 > [!IMPORTANT]
 > **Back up projects outside the app before updating.** These APKs use temporary signatures. Android may reject an update over a differently signed install. Uninstalling can erase local projects.
 
 **Windows** users can extract the ZIP and run `install.cmd` or `rustudio.exe`. On **Linux**, extract the archive, run `sh install.sh` and open `~/.local/bin/imo-studio`.
+
+## Choose a preset
+
+| Preset | 3D resolution | Best for |
+| --- | --- | --- |
+| Low | 25% per axis | Large scenes on slower phones |
+| Medium | Up to 50% | Everyday editing with adaptive rendering on Android |
+| High | 100% within device limits | Checking lighting and surface detail |
 
 ## Create on a phone
 
@@ -30,6 +40,8 @@
 - **Fit your screen.** Open **Performance** and use **−**, **Fit** or **+** to change UI size. On touch layouts you can toggle vibration here too.
 - **Arrange objects.** Open **Panels → Toolbox** to find assets. Use **Multi Select** in Explorer to move several at once.
 - **Edit Luau.** Use **Copy All** and **Cut All** for an entire script. **Paste** inserts text at the cursor or replaces your selection.
+
+<p align="center"><img src="docs/screenshots/editor.webp" width="100%" alt="IMO Studio editor on a phone"></p>
 
 ## Pair the editors
 

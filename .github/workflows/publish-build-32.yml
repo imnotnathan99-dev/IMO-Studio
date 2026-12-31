@@ -1,0 +1,117 @@
+name: Verify IMO Studio icon and publish Build 32
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-build-32.yml']
+permissions:
+  actions: read
+  contents: read
+env:
+  GH_REPO: ${{ github.repository }}
+  SOURCE: 6eb1dd3eda30c58b05ffc2f256a26f0982bd6083
+  BUILD: '52988918832'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 6
+          persist-credentials: false
+      - name: Confirm build inputs and artifact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$SOURCE" "$GITHUB_SHA" -- . ':(exclude).github/**' ':(exclude)site/**' ':(exclude)docs/**' ':(exclude)README.md'
+          for attempt in {1..100}; do
+            gh api "repos/$GH_REPO/actions/runs/$BUILD" > run.json
+            if jq -e '.status=="completed"' run.json >/dev/null; then break; fi
+            sleep 30
+          done
+          jq -e --arg sha "$SOURCE" '.head_sha==$sha and .conclusion=="success"' run.json
+          gh api "repos/$GH_REPO/actions/runs/$BUILD/artifacts" > artifacts.json
+          mkdir dist
+          while read -r id sum; do
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$id.zip"
+            echo "$sum  $id.zip" | sha256sum -c -
+            unzip -jo "$id.zip" -d dist
+          done < <(jq -r '.artifacts[]|select(.expired==false and (.name|test("^(android|desktop)-")))|"\(.id) \(.digest|split(":")[1])"' artifacts.json)
+          unzip -tq dist/IMO-Studio-Windows-x64.zip
+          tar -tzf dist/IMO-Studio-Linux-x86_64.tar.gz >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y imagemagick
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            apk="dist/IMO-Studio-$abi.apk"
+            "$tools/apksigner" verify --print-certs "$apk"
+            "$tools/aapt" dump badging "$apk" | grep -E '^(package:|native-code:|launchable-activity:)'
+            unzip -t "$apk" "lib/$abi/librustudio_android.so"
+            icon=$(unzip -Z1 "$apk" | grep -E '^res/mipmap-xxxhdpi(-v[0-9]+)?/ic_launcher.png$')
+            unzip -p "$apk" "$icon" > packaged.png
+            compare -metric AE assets/icons/rustudio-256.png packaged.png null:
+          done
+          cd dist && sha256sum *.apk *.zip *.tar.gz > SHA256SUMS.txt
+      - name: Launch on Android 15
+        env:
+          GH_TOKEN: ''
+        run: |
+          set -euo pipefail
+          sudo chmod 666 /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager "system-images;android-35;google_apis;x86_64" "emulator" >/tmp/sdklog || { tail /tmp/sdklog; exit 1; }
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n test35 -k "system-images;android-35;google_apis;x86_64" --force
+          if ! test -f "$ANDROID_AVD_HOME/test35.ini"; then export ANDROID_AVD_HOME="$(dirname "$(find "$HOME" -name test35.ini -print -quit)")"; fi
+          emulator -avd test35 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > /tmp/emulog 2>&1 &
+          pid=$!
+          for i in {1..100}; do
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+            kill -0 "$pid" || break
+            sleep 3
+          done
+          tail /tmp/emulog
+          adb shell input keyevent 82
+          apk=dist/IMO-Studio-x86_64.apk
+          adb install "$apk"
+          pkg=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+          test -n "$pkg"
+          adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1
+          sleep 14
+          adb logcat -b crash -d | tail -35
+          adb shell pidof "$pkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Publish verified installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          cat > ../notes.md <<'NOTES'
+          <img src="https://raw.githubusercontent.com/imnotnathan99-dev/IMO-Studio/6eb1dd3eda30c58b05ffc2f256a26f0982bd6083/assets/icons/rustudio-256.png" width="92" alt="IMO Studio">
+
+          The new cyan spiral icon appears on the Android launcher, desktop and inside IMO Studio. Editing features are unchanged from Build 31.
+
+          **Back up projects outside the app before installing.** These APKs use temporary signatures. Android may refuse an update over a differently signed installation. Uninstalling can erase your projects.
+
+          [Android ARM64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-32/IMO-Studio-arm64-v8a.apk) · [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-32/IMO-Studio-armeabi-v7a.apk) · [Windows](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-32/IMO-Studio-Windows-x64.zip) · [Linux](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-32/IMO-Studio-Linux-x86_64.tar.gz)
+          NOTES
+          gh release create build-32 *.apk *.zip *.tar.gz SHA256SUMS.txt --draft --target "$GITHUB_SHA" --title "IMO Studio Build 32 · New app icon" --notes-file ../notes.md
+          gh release edit build-32 --draft=false --latest
