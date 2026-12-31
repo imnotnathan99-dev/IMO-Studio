@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="docs/brand/cover.webp" width="100%" alt="IMO Studio · Build 30 · Build Roblox places and write Luau.">
+  <img src="docs/brand/cover.webp" width="100%" alt="IMO Studio · Build 31 · Build Roblox places and write Luau.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/IMO-Studio-arm64-v8a.apk"><img src="docs/brand/android.png" alt="Download IMO Studio for Android (ARM64)" width="230"></a>
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/IMO-Studio-Windows-x64.zip"><img src="docs/brand/windows.png" alt="Download IMO Studio for Windows (x64 ZIP)" width="230"></a>
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/IMO-Studio-Linux-x86_64.tar.gz"><img src="docs/brand/linux.png" alt="Download IMO Studio for Linux (x64 tar.gz)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-arm64-v8a.apk"><img src="docs/brand/android.png" alt="Download IMO Studio for Android (ARM64)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-Windows-x64.zip"><img src="docs/brand/windows.png" alt="Download IMO Studio for Windows (x64 ZIP)" width="230"></a>
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-Linux-x86_64.tar.gz"><img src="docs/brand/linux.png" alt="Download IMO Studio for Linux (x64 tar.gz)" width="230"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/tag/build-30">Release notes</a> &nbsp; · &nbsp;
-  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/tag/build-31">Release notes</a> &nbsp; · &nbsp;
+  <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/SHA256SUMS.txt">Checksums</a> &nbsp; · &nbsp;
   <a href="#pair-the-editors">Pair the editors</a> &nbsp; · &nbsp;
   <a href="#connect-an-ai">Connect an AI</a> &nbsp; · &nbsp;
   <a href="docs/DONATE.md">Donate</a> &nbsp; · &nbsp;
   <a href="https://discord.gg/RjJZKQFVKd">Discord</a>
 </p>
 
-**Android 9 or later** with compatible graphics is required. The Android button downloads the 64-bit ARM APK. Other devices can use [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/IMO-Studio-armeabi-v7a.apk) or [x86-64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-30/IMO-Studio-x86_64.apk).
+**Android 9 or later** with compatible graphics is required. The Android button downloads the 64-bit ARM APK. Other devices can use [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-armeabi-v7a.apk) or [x86-64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/download/build-31/IMO-Studio-x86_64.apk).
 
 > [!IMPORTANT]
 > **Back up projects outside the app before updating.** These APKs use temporary signatures. Android may reject an update over a differently signed install. Uninstalling can erase local projects.
@@ -26,7 +26,8 @@
 
 ## Create on a phone
 
-- **Start a place.** Choose **New place** or open a local `.rbxl` or `.rbxlx` file. Choose **Lite** under performance settings for a lighter viewport.
+- **Start a place.** Choose **New place** or open a local `.rbxl` or `.rbxlx` file. Choose **Low** for the lightest viewport, **Medium** for automatic detail or **High** for full effects.
+- **Fit your screen.** Open **Performance** and use **−**, **Fit** or **+** to change UI size. On touch layouts you can toggle vibration here too.
 - **Arrange objects.** Open **Panels → Toolbox** to find assets. Use **Multi Select** in Explorer to move several at once.
 - **Edit Luau.** Use **Copy All** and **Cut All** for an entire script. **Paste** inserts text at the cursor or replaces your selection.
 
