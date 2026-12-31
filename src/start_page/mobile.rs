@@ -694,7 +694,6 @@ impl Editor {
                     });
             });
 
-        crate::imo_performance::show(ui.ctx());
         if self.start.mobile_url_sheet {
             self.mobile_url_modal(ui.ctx(), todo);
         }
@@ -2480,6 +2479,11 @@ impl Editor {
             if action_button(ui,size,"plus","New place",true).clicked(){todo.push(Do::Template(self.start.default_template()));}
             if action_button(ui,size,"folder-open","Open file",false).clicked(){todo.push(Do::OpenFile(None));}
             self.home_extra(ui,size);
+            #[cfg(not(target_arch="wasm32"))]
+            if ui.add_sized(size,egui::Button::new("Pair RuForma")).clicked(){
+                self.mcp.tab=crate::mcp::ui::Tab::RuForma;
+                self.mcp.panel_open=true;
+            }
             #[cfg(not(target_arch="wasm32"))]
             if ui.add_sized(size,egui::Button::new("Donate via QRIS")).clicked(){self.donations.open=true;}
             return;

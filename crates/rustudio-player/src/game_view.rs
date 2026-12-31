@@ -4029,6 +4029,10 @@ impl Game {
         let rustudio_auto = rs::performance_value("quality") == "automatic";
         let auto_level = self.automatic_quality.profile().level();
         let platform_cap = rustudio_render::quality::max_auto_level();
+        // Estimated Android automatic editor ceiling keeps grass and shadow
+        // maps from cycling on and off as the camera moves.
+        #[cfg(target_os = "android")]
+        let platform_cap = if rustudio_auto && !self.is_playing() { platform_cap.min(3) } else { platform_cap };
         if self.is_playing() {
             let selected = rustudio_render::quality::resolve_play_quality(
                 rustudio_engine::gui::share().saved_quality,
@@ -4132,7 +4136,7 @@ impl Game {
         let quality_sel = self.quality_selection();
         let observe_auto = !bg_server && quality_sel.observe_auto;
         #[cfg(target_os = "android")]
-        let adaptive = playing && observe_auto && self.fixed_dt.is_none() && self.view_render_size.is_none();
+        let adaptive = observe_auto && self.fixed_dt.is_none() && self.view_render_size.is_none();
         #[cfg(target_os = "android")]
         if !bg_server && !adaptive {
             self.play_scale = Default::default();

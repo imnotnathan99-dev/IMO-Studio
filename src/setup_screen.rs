@@ -49,75 +49,6 @@ fn ease_out_cubic(t: f32) -> f32 {
     1.0 - u * u * u
 }
 
-/// Active graphics preset inferred from `rustudio_settings`.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum PerfPreset {
-    Auto,
-    Battery,
-    High,
-}
-
-impl PerfPreset {
-    fn current() -> Self {
-        let q = rustudio_core::rustudio_settings::performance_value("quality");
-        let detail = rustudio_core::rustudio_settings::performance_value("detail");
-        let res = rustudio_core::rustudio_settings::performance_value("resolution");
-        if q == "automatic" {
-            Self::Auto
-        } else if detail == "low" || res == "50" {
-            Self::Battery
-        } else {
-            Self::High
-        }
-    }
-
-    fn apply(self) {
-        let q_def = if cfg!(target_os = "ios") {
-            "manual"
-        } else if rustudio_core::rustudio_settings::weak_gpu() {
-            "automatic"
-        } else {
-            "manual"
-        };
-        let sh_def = if cfg!(any(target_os = "ios", target_os = "android")) { "reduced" } else { "full" };
-        let ssao_def = if cfg!(any(target_os = "ios", target_os = "android")) { "off" } else { "on" };
-        let gr_def = if cfg!(any(target_os = "ios", target_os = "android")) { "reduced" } else { "full" };
-        let res_def = if cfg!(target_os = "android") {
-            "50"
-        } else if cfg!(target_os = "ios") {
-            "75"
-        } else {
-            "100"
-        };
-        match self {
-            Self::Auto => {
-                rustudio_core::rustudio_settings::set_choice("quality", "automatic", q_def);
-                rustudio_core::rustudio_settings::set_choice("resolution", res_def, res_def);
-                rustudio_core::rustudio_settings::set_choice("shadows", sh_def, sh_def);
-                rustudio_core::rustudio_settings::set_choice("ssao", ssao_def, ssao_def);
-                rustudio_core::rustudio_settings::set_choice("grass", gr_def, gr_def);
-            }
-            Self::Battery => {
-                rustudio_core::rustudio_settings::set_choice("quality", "manual", q_def);
-                rustudio_core::rustudio_settings::set_choice("detail", "low", "high");
-                rustudio_core::rustudio_settings::set_choice("resolution", "50", res_def);
-                rustudio_core::rustudio_settings::set_choice("shadows", "off", sh_def);
-                rustudio_core::rustudio_settings::set_choice("ssao", "off", ssao_def);
-                rustudio_core::rustudio_settings::set_choice("grass", "off", gr_def);
-            }
-            Self::High => {
-                rustudio_core::rustudio_settings::set_choice("quality", "manual", q_def);
-                rustudio_core::rustudio_settings::set_choice("detail", "high", "high");
-                rustudio_core::rustudio_settings::set_choice("resolution", "100", res_def);
-                rustudio_core::rustudio_settings::set_choice("shadows", "reduced", sh_def);
-                rustudio_core::rustudio_settings::set_choice("ssao", "off", ssao_def);
-                rustudio_core::rustudio_settings::set_choice("grass", "reduced", gr_def);
-            }
-        }
-        rustudio_core::rustudio_settings::flush();
-    }
-}
-
 impl Editor {
     /// Renders the animated 3-step Setup Wizard when `self.ui.setup_open` is
     /// true. Returns `true` when it owns the frame.
@@ -478,18 +409,19 @@ impl Editor {
 
         ui.add_space(4.0);
         ui.label(RichText::new("GRAPHICS PRESET").size(10.5).strong().color(theme::text_dim()));
-        let cur_perf = PerfPreset::current();
+        let cur_perf = crate::imo_performance::current();
         let p_w = ((inner_w - gap * 2.0) / 3.0).floor();
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = gap;
             for (preset, title, sub) in [
-                (PerfPreset::Auto, "Auto", "Balanced FPS"),
-                (PerfPreset::Battery, "Battery", "Low / 50%"),
-                (PerfPreset::High, "High", "Sharp / 100%"),
+                (0, "LOW", "Fast"),
+                (1, "MEDIUM", "Normal"),
+                (2, "HIGH", "Ultra"),
             ] {
-                if perf_pill(ui, p_w, 46.0, title, sub, cur_perf == preset) {
+                if perf_pill(ui, p_w, 46.0, title, sub, cur_perf == Some(preset)) {
                     android_bridge::haptic(HapticKind::Tick);
-                    preset.apply();
+                    crate::imo_performance::apply(preset);
+                    crate::imo_performance::dismiss(ui.ctx());
                 }
             }
         });

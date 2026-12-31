@@ -4208,7 +4208,7 @@ impl Editor {
             self.mobile_hud_eye_toggle(ctx, screen, insets, portrait);
             // Optional floating Virtual Keyboard (quick-key bar + compact QWERTY).
             self.mobile_virtual_keyboard_ui(ctx, screen, insets, portrait);
-            crate::imo_performance::show(ctx);
+            crate::imo_performance::show(ctx,self,false);
         } else {
             // 4. Direct-manipulation visual HUD Customizer overlay & modals!
             self.mobile_customizer_overlay(ctx, screen, insets, portrait);

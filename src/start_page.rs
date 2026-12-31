@@ -1174,6 +1174,7 @@ impl Editor {
             self.start.visible = false;
             ctx.request_repaint();
         }
+        crate::imo_performance::show(&ctx,self,true);
         self.start_opening_modal(&ctx);
         if self.start.opening.is_some() {
             ctx.request_repaint();
@@ -1895,6 +1896,8 @@ impl Editor {
     }
 
     fn start_home(&mut self, ui: &mut egui::Ui, touch: bool, todo: &mut Vec<Do>) {
+        #[cfg(not(target_arch="wasm32"))]
+        if pill_button(ui,"Performance",false){crate::imo_performance::open(ui.ctx());}
         #[cfg(not(target_arch="wasm32"))]
         if pill_button(ui,"Donate via QRIS",false){self.donations.open=true;}
         let searching = !self.start.search.trim().is_empty();
