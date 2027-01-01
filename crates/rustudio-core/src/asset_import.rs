@@ -884,6 +884,7 @@ fn import_gltf_dom(stem: &str, bytes: &[u8], src: SiblingSource<'_>) -> Result<W
     };
 
     struct PrimOut {
+        can_collide: Option<bool>,
         colors: Vec<[u8;4]>,
         name: String,
         geom: fbx::Geometry,
@@ -1104,6 +1105,7 @@ fn import_gltf_dom(stem: &str, bytes: &[u8], src: SiblingSource<'_>) -> Result<W
                             format!("{mesh_name}_{pi}")
                         };
                         let mut part = PrimOut {
+                            can_collide: node.pointer("/extras/CanCollide").and_then(|v| v.as_bool()),
                             colors,
                             name: prim_name,
                             geom: fbx::Geometry { positions, normals, uvs, skin },
@@ -1123,7 +1125,7 @@ fn import_gltf_dom(stem: &str, bytes: &[u8], src: SiblingSource<'_>) -> Result<W
                         if part.geom.skin.is_some() {
                             if let Some(dst) = out_prims.iter_mut().find(|q| {
                                 q.geom.skin.is_some() && q.colors.is_empty()==part.colors.is_empty() && q.geom.positions.len() + part.geom.positions.len() <= 60_000
-                                    && q.color == part.color && q.alpha == part.alpha && q.alpha_mode == part.alpha_mode
+                                    && q.can_collide == part.can_collide && q.color == part.color && q.alpha == part.alpha && q.alpha_mode == part.alpha_mode
                                     && q.base_tex == part.base_tex && q.normal_tex == part.normal_tex
                                     && q.rough_tex == part.rough_tex && q.metal_tex == part.metal_tex
                                     && q.emissive_tex == part.emissive_tex && q.emissive_factor == part.emissive_factor
@@ -1186,10 +1188,11 @@ fn import_gltf_dom(stem: &str, bytes: &[u8], src: SiblingSource<'_>) -> Result<W
             || p.emissive_tex.is_some()
             || (p.base_tex.is_some() && p.alpha_mode != 0);
         let direct_tex = (!needs_sa).then_some(p.base_tex.as_deref()).flatten();
-        let part_ref = dom.insert(
-            container,
-            mesh_part_builder(&p.name, &mesh_uri, direct_tex, centre, size, p.color, 1.0 - p.alpha),
-        );
+        let mut builder = mesh_part_builder(&p.name, &mesh_uri, direct_tex, centre, size, p.color, 1.0 - p.alpha);
+        if let Some(value) = p.can_collide {
+            builder = builder.with_property("CanCollide", Variant::Bool(value));
+        }
+        let part_ref = dom.insert(container, builder);
         if p.geom.skin.is_some() {
             if let Some(first) = host {
                 dom.insert(part_ref, InstanceBuilder::new("WeldConstraint")
@@ -2662,10 +2665,12 @@ mod tests {
         assert_eq!(mesh::parse(&assets::generated(&mesh_uri).unwrap()).unwrap().positions.len(), 3);
 
         let mut blend = json;
+        blend["nodes"][0]["extras"] = serde_json::json!({"CanCollide": false});
         blend["materials"][0]["alphaMode"] = "BLEND".into();
         blend["materials"][0]["pbrMetallicRoughness"]["baseColorFactor"][3] = 0.25.into();
         let blended = import_gltf_dom("Cape", &make_glb(&blend), SiblingSource::default()).unwrap();
         let part = blended.descendants().find(|i| i.class == "MeshPart").unwrap();
+        assert_eq!(part.properties.get(&"CanCollide".into()), Some(&Variant::Bool(false)));
         assert_eq!(part.properties.get(&"Transparency".into()), Some(&Variant::Float32(0.75)));
     }
 
