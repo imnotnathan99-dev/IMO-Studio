@@ -16,8 +16,12 @@
   <a href="#pair-the-editors">Pair the editors</a> &nbsp; · &nbsp;
   <a href="#connect-an-ai">Connect an AI</a> &nbsp; · &nbsp;
   <a href="docs/DONATE.md">Donate</a> &nbsp; · &nbsp;
-  <a href="https://discord.gg/RjJZKQFVKd">Discord</a>
+  <a href="https://discord.gg/sctV55rXT">Discord</a>
 </p>
+
+**RuForma Studio for iPhone and iPad** · [Download the companion IPA](https://github.com/imnotnathan99-dev/RuForma-Studio/releases/latest/download/RuForma-Studio.ipa) · [AltStore Classic update source](https://raw.githubusercontent.com/imnotnathan99-dev/RuForma-Studio/main/site/source.json)
+
+Use RuForma to model and animate, then pair with IMO Studio. The IPA is for RuForma Studio and requires Apple signing.
 
 **Android 9 or later** with compatible graphics is required. The Android button downloads the 64-bit ARM APK. Other devices can use [32-bit ARM](https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-armeabi-v7a.apk) or [x86-64](https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-x86_64.apk).
 
