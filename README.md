@@ -30,6 +30,16 @@ Use RuForma to model and animate, then pair with IMO Studio. The IPA is for RuFo
 
 **Windows** users can extract the ZIP and run `install.cmd` or `rustudio.exe`. On **Linux**, extract the archive, run `sh install.sh` and open `~/.local/bin/imo-studio`.
 
+## Inside IMO Studio
+
+[Open the interactive gallery](https://imnotnathan99-dev.github.io/IMO-Studio/#gallery) to see the editor at full size.
+
+| Fire and ice portals | AI prompt and preview |
+| --- | --- |
+| ![Two portals lighting the baseplate](site/img/portals.webp) | ![Claude and the glowing portal](site/img/prompt.webp) |
+| **Fire slash** | **Connected assistants** |
+| ![A curved trail of sparks](site/img/slash.webp) | ![Two assistants in the workspace](site/img/assistants.webp) |
+
 ## Choose a preset
 
 | Preset | 3D resolution | Best for |

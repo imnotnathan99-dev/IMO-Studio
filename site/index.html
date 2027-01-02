@@ -1,20 +1,133 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IMO Studio · Latest release</title>
+<title>IMO Studio · Roblox editor for Android and desktop</title>
+<meta property="og:image" content="https://imnotnathan99-dev.github.io/IMO-Studio/img/portals.webp">
 <meta name="description" content="Build Roblox places and write Luau. Download IMO Studio for Android and desktop.">
 <link rel="icon" href="img/icon.png"><style>*{box-sizing:border-box}html{color-scheme:dark;--accent:#39ebf6;--muted:#b3bbc5;--line:#272b31}body{margin:0;background:#060709;color:#fafafa;font:16px/1.55 system-ui,sans-serif}header,main,footer{width:min(1250px,92%);margin:auto}
 header,footer,.brand,nav,.band,.links,.links a{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,footer,.band{justify-content:space-between;padding:22px 0}header,section{border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;gap:10px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.brand,nav a,.links a,.action{text-decoration:none}nav,footer,.sub,.mini{font-size:14px}.give,.action{padding:9px 17px;border:1px solid #444b56;border-radius:24px}
-section{padding:clamp(34px,5vw,72px) 0}.hero{display:grid;grid-template-columns:1.17fr 1fr;gap:4%;align-items:center}.art{order:2;position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse,#104650,transparent 70%),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 40px)}.art img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;object-position:30% 50%}.main .art img{object-fit:contain;padding:10%;mix-blend-mode:screen}
-.step{color:var(--accent);font:600 13px/1.4 monospace;text-transform:uppercase;letter-spacing:1.4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,6.1vw,86px);letter-spacing:-.065em;line-height:1.02;margin:20px 0}p,footer{color:var(--muted)}.lead{font-size:clamp(17px,1.6vw,21px);max-width:46ch}.links{gap:9px;margin:28px 0 16px}.links a{background:#171a1f;border:1px solid #383e47;border-radius:13px;padding:12px 15px;gap:10px;line-height:1.35;font-weight:650;flex:auto;justify-content:center}.links a:first-child,.action{background:#fff;color:#090b10}.links a:hover,.action:hover{background:var(--accent);color:#030507}.links svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.links small{display:block;font-size:12px;font-weight:500}.mini,.copy{margin-top:12px}.sub a,.copy a{color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}article{padding:26px;border:1px solid var(--line);background:#0e1014;border-radius:18px}h2{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.045em;line-height:1.13}h3{margin:17px 0 6px;letter-spacing:-.035em;font-size:23px}.band{padding:44px 0}footer{padding-bottom:42px}
-@media(max-width:920px){.hero,.cards{grid-template-columns:1fr;gap:16px}.art{order:0}.art img{aspect-ratio:2.45}.main .art img{padding:3%}.links a{min-height:60px}.intro{padding-top:9px}header{gap:10px}.links{margin-top:20px}}
-@media(max-width:520px){header nav{width:100%;justify-content:space-between}.hero{padding-top:20px}.links a:first-child{width:100%}.links a{padding:12px 9px}.art img{aspect-ratio:2.05}article{padding:20px}.mini,.sub{font-size:13px}}
+section{padding:clamp(34px,5vw,72px) 0}.step{color:var(--accent);font:600 13px/1.4 monospace;text-transform:uppercase;letter-spacing:1.4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,6.1vw,86px);letter-spacing:-.065em;line-height:1.02;margin:20px 0}p,footer{color:var(--muted)}.lead{font-size:clamp(17px,1.6vw,21px);max-width:46ch}.links{gap:9px;margin:28px 0 16px}.links a{background:#171a1f;border:1px solid #383e47;border-radius:13px;padding:12px 15px;gap:10px;line-height:1.35;font-weight:650;flex:auto;justify-content:center}.links a:first-child,.action{background:#fff;color:#090b10}.links a:hover,.action:hover{background:var(--accent);color:#030507}.links svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}.links small{display:block;font-size:12px;font-weight:500}.mini,.copy{margin-top:12px}.sub a,.copy a{color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}article{padding:26px;border:1px solid var(--line);background:#0e1014;border-radius:18px}h2{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.045em;line-height:1.13}h3{margin:17px 0 6px;letter-spacing:-.035em;font-size:23px}.band{padding:44px 0}footer{padding-bottom:42px}
 .ios{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,58px);align-items:center}.ios h2{margin:8px 0 12px}.ios p{color:var(--muted);margin:8px 0}.ios article{min-width:0}.ios h3{margin:0}.ios code{display:block;overflow-wrap:anywhere;user-select:all;font-size:13px;padding:12px;border-radius:8px;background:#060709;color:var(--accent);margin:14px 0}.ios button{cursor:pointer;font:inherit;color:#0b1420;background:var(--accent);border:none;border-radius:10px;padding:10px 15px;margin-right:14px}.ios .action{display:inline-block;margin-top:12px}@media(max-width:850px){.ios{grid-template-columns:1fr}}
+body{background:radial-gradient(ellipse 50% 460px at 78% 310px,#083044,transparent),#06090e}
+.hero,.guide{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center}
+h1{font-size:clamp(58px,6.6vw,91px);line-height:.99}
+h1 span{color:var(--accent);background:linear-gradient(115deg,#82fff5,#3edfff 60%,#649eff);background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:clamp(16px,1.4vw,19px);max-width:42ch}
+.links a{padding:12px 9px;font-size:15px;gap:7px}
+.links a:first-child,.action{background:var(--accent);border-color:transparent}
+.links a:hover,.action:hover{background:#fff}
+.give{border-color:#38626d;color:#94f6ff}
+aside{color:var(--muted);padding:18px 0;font-size:14px;border-bottom:1px solid var(--line)}
+aside strong,b{color:white}aside strong{margin-right:8px}
+.guide h2{margin-top:10px}.guide a{display:inline-block;margin-top:14px;color:var(--accent)}
+#gallery{min-width:0;scroll-margin-top:20px}
+button{cursor:pointer;background:none;border:0;color:white;padding:0;font:inherit}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+#viewer{touch-action:pan-y pinch-zoom}
+#zoom{display:block;width:100%;cursor:zoom-in;box-shadow:0 16px 50px #0005}
+#zoom,.thumbs button{overflow:hidden;border-radius:14px;border:1px solid #ffffff40}
+#viewer img,.thumbs img{display:block;width:100%;aspect-ratio:1536/694}
+.controls,.thumbs{display:flex;align-items:center;gap:10px}
+.controls{margin:12px 0;font-weight:600;font-size:15px}
+.controls button{border:1px solid #ffffff35;background:#ffffff09;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.controls button:hover{color:var(--accent);border-color:currentColor}
+.controls svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+#count{font:13px monospace;color:var(--accent)}
+#caption{margin-right:auto}
+.thumbs button{flex:1;border:2px solid transparent;border-radius:9px;opacity:.6}
+.thumbs button:hover,.thumbs [aria-pressed=true]{opacity:1}
+.thumbs [aria-pressed=true]{border-color:var(--accent)}
+dialog{width:min(96vw,1700px);background:#06090e;border:0;padding:10px;border-radius:14px}
+dialog::backdrop{background:#000e}
+dialog #zoom{cursor:zoom-out}
+dialog #zoom img{object-fit:contain;max-height:calc(100dvh - 100px)}
+dialog .controls{margin-bottom:0}
+@media(max-width:1080px){.links svg{display:none}}
+@media(max-width:920px){
+.hero,.guide,.cards{grid-template-columns:1fr;gap:24px}
+.links svg{display:block}.lead{max-width:60ch}
+header{gap:10px}nav{gap:13px}.hero{padding-top:30px}
+h1{font-size:clamp(52px,12vw,76px);margin:14px 0}
+.links{margin:20px 0 12px}.thumbs{gap:6px}
+}
+@media(max-width:700px){
+header{padding:14px 0}header nav{width:100%;justify-content:space-between;font-size:13px;gap:8px}
+header nav .give{position:absolute;right:4%;top:14px}
+.links a{padding:11px 4px;font-size:14px}.links small{font-size:11px}
+article{padding:20px}.controls{font-size:14px;gap:6px;margin:8px 0}
+.sub,.mini{font-size:13px}.controls button{flex:none}
+}
+@media(max-width:480px){.links svg{display:none}}
+@media(max-width:370px){#count{display:none}.sub{font-size:12px}}
 </style></head>
 <body class="main"><header><a class="brand" href="index.html"><img src="img/icon.png" alt="" width="38" height="38">IMO Studio</a>
-<nav><a href="#ios">RuForma for iOS</a><a href="#pair">Pair editors</a><a href="https://github.com/imnotnathan99-dev/IMO-Studio">GitHub</a><a class="give" href="donate.html">Donate</a></nav></header>
-<main><section class="hero"><div class="art"><img src="img/logo.png" alt="IMO Studio icon"></div>
-<div class="intro"><div class="step">Latest release &nbsp; / &nbsp; IMO Studio</div><h1>Build your place.</h1><p class="lead">Write Luau, test your place and bring in rigged models from RuForma Studio.</p>
-<div class="links"><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-arm64-v8a.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Android<small>APK · ARM64</small></span></a><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Windows-x64.zip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Windows<small>x64 ZIP</small></span></a><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Linux-x86_64.tar.gz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Linux<small>x64 tar.gz</small></span></a></div><p class="sub">Other APKs &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-armeabi-v7a.apk">32-bit ARM</a> &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-x86_64.apk">x86-64</a> &nbsp; · &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/SHA256SUMS.txt">Checksums</a></p><p class="mini">Back up your projects before updating. Android can reject an update if the signing key changed. Uninstalling can delete local files.</p></div></section><section><h2>Pick a graphics preset</h2><div class="cards"><article><div class="step">Low</div><h3>Keep scenes light</h3><p>Use 25% 3D resolution and skip shadows, grass and bloom.</p></article>
+<nav><a href="#gallery">Gallery</a><a href="#pair">Pair editors</a><a href="#ios">RuForma for iOS</a><a href="https://github.com/imnotnathan99-dev/IMO-Studio">GitHub</a><a class="give" href="donate.html">Donate</a></nav></header>
+<main><section class="hero"><div class="intro"><div class="step">IMO Studio &nbsp; / &nbsp; Roblox editor</div>
+<h1>Build your<br><span>next world.</span></h1>
+<p class="lead">Shape terrain, write Luau and test your place on Android or desktop. Connect an AI assistant to create effects right in the viewport.</p>
+<div class="links"><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-arm64-v8a.apk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Android<small>9+ · ARM64 APK</small></span></a><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Windows-x64.zip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Windows<small>x64 ZIP</small></span></a><a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-Linux-x86_64.tar.gz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Linux<small>x64 tar.gz</small></span></a></div><p class="sub">Other APKs &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-armeabi-v7a.apk">32-bit ARM</a> &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/IMO-Studio-x86_64.apk">x86-64</a> &nbsp; · &nbsp; <a href="https://github.com/imnotnathan99-dev/IMO-Studio/releases/latest/download/SHA256SUMS.txt">Checksums</a></p></div><div id="gallery" role="region" aria-label="IMO Studio screenshots">
+<div id="viewer"><button id="zoom" aria-label="Enlarge screenshot"><img src="img/portals.webp" alt="Orange and cyan portals lighting the baseplate"></button>
+<div class="controls"><span id="count">01 / 04</span><span id="caption" aria-live="polite">Fire and ice</span>
+<button aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button aria-label="Expand screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div></div>
+<div class="thumbs"><button aria-label="Show Fire and ice" data-title="Fire and ice" aria-pressed="true"><img src="img/portals.webp" alt="Orange and cyan portals lighting the baseplate"></button>
+<button aria-label="Show Prompt to portal" data-title="Prompt to portal" aria-pressed="false"><img src="img/prompt.webp" alt="Claude chat beside a glowing pink portal"></button>
+<button aria-label="Show Fire slash" data-title="Fire slash" aria-pressed="false"><img src="img/slash.webp" alt="An arc of flame scattering sparks"></button>
+<button aria-label="Show AI assistants" data-title="AI assistants" aria-pressed="false"><img src="img/assistants.webp" alt="Two connected assistants with floating name tags"></button></div>
+<dialog aria-label="Enlarged screenshot"></dialog></div>
+<script>
+const gallery=document.querySelector('#gallery'),viewer=gallery.querySelector('#viewer');
+const modal=gallery.querySelector('dialog'),thumbs=[...gallery.querySelectorAll('.thumbs button')];
+const [zoom,prev,next,expand]=viewer.querySelectorAll('button');
+let index=0,start;
+function show(i){
+ index=(i+thumbs.length)%thumbs.length;
+ const item=thumbs[index],image=item.querySelector('img');
+ zoom.firstElementChild.src=image.src;
+ zoom.firstElementChild.alt=image.alt;
+ viewer.querySelector('#caption').textContent=item.dataset.title;
+ viewer.querySelector('#count').textContent='0'+(index+1)+' / 04';
+ thumbs.forEach(t=>t.setAttribute('aria-pressed',t===item));
+}
+thumbs.forEach((t,i)=>t.onclick=()=>show(i));
+prev.onclick=()=>show(index-1);
+next.onclick=()=>show(index+1);
+gallery.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1));
+  if(thumbs.includes(e.target)) thumbs[index].focus();
+ }
+};
+viewer.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+viewer.addEventListener('touchend',e=>{
+ if(!start)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>Math.max(40,Math.abs(dy))){e.preventDefault();show(index+(dx<0?1:-1))}
+ start=null;
+},{passive:false});
+const icon=expand.innerHTML;
+let trigger;
+zoom.onclick=expand.onclick=e=>{
+ if(modal.open)return modal.close();
+ trigger=e.currentTarget;
+ modal.append(viewer);
+ expand.textContent='✕';
+ for(const b of [zoom,expand])b.setAttribute('aria-label','Close preview');
+ modal.showModal();expand.focus();
+};
+modal.onclose=()=>{
+ gallery.prepend(viewer);
+ expand.innerHTML=icon;
+ expand.setAttribute('aria-label','Expand screenshot');
+ zoom.setAttribute('aria-label','Enlarge screenshot');
+ trigger.focus({preventScroll:true});
+};
+</script>
+</section><aside><strong>Before updating</strong> Back up projects outside the app. Android may reject a different signing key, and uninstalling can erase local files.</aside>
+<section class="guide"><div><div class="step">AI assistants &nbsp; / &nbsp; MCP</div><h2>Try a portal effect</h2></div>
+<div><p>Open <b>MCP Server</b>, review permissions and connect your assistant. Keep the connection URL private. Try asking for a glowing portal with sparks, then check <b>Activity</b> before approving uploads.</p>
+<a href="https://github.com/imnotnathan99-dev/IMO-Studio#connect-an-ai">Read the setup guide ↗</a></div></section><section><h2>Pick a graphics preset</h2><div class="cards"><article><div class="step">Low</div><h3>Keep scenes light</h3><p>Use 25% 3D resolution and skip shadows, grass and bloom.</p></article>
 <article><div class="step">Medium</div><h3>Adapt to the scene</h3><p>Android adjusts resolution as you edit and play. Text stays sharp.</p></article>
 <article><div class="step">High</div><h3>Check the details</h3><p>Review materials and lighting at full device resolution.</p></article>
 </div></section><section class="ios" id="ios">

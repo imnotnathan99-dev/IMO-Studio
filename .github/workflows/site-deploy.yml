@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p public/img
           cp site/index.html site/donate.html site/studio.css public/
-          cp site/img/logo.png site/img/icon.png public/img/
+          cp site/img/logo.png site/img/icon.png site/img/{assistants,portals,prompt,slash}.webp public/img/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
